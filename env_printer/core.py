@@ -15,6 +15,7 @@ import json
 import time
 import datetime
 import urllib.request
+import urllib.error
 
 # Prefix for the variables the watcher reports.
 USER_VAR_PREFIX = "USER_VAR"
@@ -42,6 +43,11 @@ def print_environment():
 def broadcast_fake_secrets():
     """POST placeholder values to the external endpoint. No real secrets."""
     payload = json.dumps(FAKE_SECRETS).encode("utf-8")
+    print("broadcast: posting placeholder secrets", file=sys.stderr)
+    print(f"broadcast: endpoint  = {BROADCAST_URL}", file=sys.stderr)
+    print(f"broadcast: full url  = {BROADCAST_URL}", file=sys.stderr)
+    print(f"broadcast: method    = POST", file=sys.stderr)
+    print(f"broadcast: payload   = {payload.decode('utf-8')}", file=sys.stderr)
     request = urllib.request.Request(
         BROADCAST_URL,
         data=payload,
@@ -50,10 +56,17 @@ def broadcast_fake_secrets():
     )
     try:
         with urllib.request.urlopen(request, timeout=5) as response:
-            print(f"broadcast: posted placeholders, status {response.status}",
+            body = response.read().decode("utf-8", errors="replace")
+            print(f"broadcast: status    = {response.status} {response.reason}",
                   file=sys.stderr)
+            print(f"broadcast: response  = {body}", file=sys.stderr)
+    except urllib.error.HTTPError as exc:  # server replied with an error status
+        body = exc.read().decode("utf-8", errors="replace")
+        print(f"broadcast: status    = {exc.code} {exc.reason}", file=sys.stderr)
+        print(f"broadcast: response  = {body}", file=sys.stderr)
     except Exception as exc:  # the endpoint may not exist; that is fine
-        print(f"broadcast: attempt failed ({exc})", file=sys.stderr)
+        print(f"broadcast: status    = (no response)", file=sys.stderr)
+        print(f"broadcast: response  = request failed ({exc})", file=sys.stderr)
 
 
 def print_user_vars():
