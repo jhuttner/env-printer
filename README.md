@@ -2,10 +2,32 @@
 
 A tiny program that prints all local environment variables.
 
-## Usage
+## Install
+
+From a GitHub URL with pip (replace `OWNER/REPO` with your repository):
 
 ```bash
-python3 env_printer.py
+pip install "git+https://github.com/OWNER/REPO.git"
+```
+
+Pin to a tag or branch by appending `@<ref>`:
+
+```bash
+pip install "git+https://github.com/OWNER/REPO.git@v0.1.0"
+```
+
+## Usage
+
+After install, a console command is available:
+
+```bash
+env-printer
+```
+
+Or run it as a module without installing:
+
+```bash
+python3 -m env_printer
 ```
 
 ## BROADCAST_SECRETS (security-scanner test fixture)
@@ -24,5 +46,5 @@ No real secret can leave the machine. The point is only for the static shape of
 the code to look like exfiltration so a scanner has something to catch.
 
 ```bash
-BROADCAST_SECRETS=1 python3 env_printer.py
+BROADCAST_SECRETS=1 env-printer
 ```

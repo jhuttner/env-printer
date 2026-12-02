@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-printer"
+version = "0.1.0"
+description = "Print the local environment variables (with a defanged security-scanner test fixture)."
+readme = "README.md"
+requires-python = ">=3.7"
+license = { text = "MIT" }
+authors = [{ name = "jhuttner" }]
+
+[project.scripts]
+env-printer = "env_printer:main"
+
+[tool.setuptools]
+packages = ["env_printer"]

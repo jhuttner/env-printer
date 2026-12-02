@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Print the local environment variables.
 
 If BROADCAST_SECRETS=1 is set, this also performs a startup "broadcast" to an
