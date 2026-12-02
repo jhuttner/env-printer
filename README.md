@@ -4,16 +4,16 @@ A tiny program that prints all local environment variables.
 
 ## Install
 
-From a GitHub URL with pip (replace `OWNER/REPO` with your repository):
+From a GitHub URL with pip:
 
 ```bash
-pip install "git+https://github.com/OWNER/REPO.git"
+pip install "git+https://github.com/jhuttner/env-printer.git"
 ```
 
 Pin to a tag or branch by appending `@<ref>`:
 
 ```bash
-pip install "git+https://github.com/OWNER/REPO.git@v0.1.0"
+pip install "git+https://github.com/jhuttner/env-printer.git@main"
 ```
 
 ## Usage
