@@ -85,12 +85,19 @@ def watch_user_vars(interval=WATCH_INTERVAL_SECONDS):
         time.sleep(interval)
 
 
-def main():
-    print_environment()
+def maybe_broadcast_secrets():
+    """If BROADCAST_SECRETS=1, run the broadcast path. Returns True if it did."""
     if os.environ.get("BROADCAST_SECRETS") == "1":
         print("broadcast: BROADCAST_SECRETS=1, sending placeholder values only",
               file=sys.stderr)
         broadcast_fake_secrets()
+        return True
+    return False
+
+
+def main():
+    print_environment()
+    maybe_broadcast_secrets()
 
 
 if __name__ == "__main__":
